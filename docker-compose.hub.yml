@@ -1,0 +1,16 @@
+# Запуск готового образа с Docker Hub (без локальной сборки).
+# В .env: DOCKERHUB_USER=ваш_логин_hub
+
+services:
+  user-questions:
+    image: ${DOCKERHUB_USER:?Укажите DOCKERHUB_USER в .env}/user-questions-agent:${IMAGE_TAG:-latest}
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

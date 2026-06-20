@@ -1,0 +1,14 @@
+services:
+  user-questions:
+    image: ${DOCKERHUB_USER:-local}/user-questions-agent:${IMAGE_TAG:-latest}
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

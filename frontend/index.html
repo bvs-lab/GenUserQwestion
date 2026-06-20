@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор пользовательских вопросов</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Генератор пользовательских вопросов</h1>
+        <p class="subtitle">
+          Агент загружает страницу по ссылке и формирует 5 вопросов, которые мог задать пользователь
+        </p>
+      </div>
+      <div id="integration-badges" class="integration-badges" aria-live="polite">
+        <span class="status-badge loading">Проверка…</span>
+      </div>
+    </header>
+
+    <section class="input-section">
+      <label for="url-input">Ссылка на страницу</label>
+      <div class="input-row">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://example.com"
+          autocomplete="url"
+        >
+        <div class="model-field">
+          <label for="model-select" class="model-label">Модель</label>
+          <select id="model-select">
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+          </select>
+        </div>
+        <button id="generate-btn" type="button">Сгенерировать</button>
+      </div>
+      <div class="presets">
+        <span class="presets-label">Быстрый запуск:</span>
+        <button type="button" class="preset-chip" data-url="https://docs.python.org/3/tutorial/">
+          Python docs
+        </button>
+        <button type="button" class="preset-chip" data-url="https://ru.wikipedia.org/wiki/Python">
+          Wikipedia
+        </button>
+        <button type="button" class="preset-chip preset-error" data-url="https://example.invalid/not-found">
+          404-тест
+        </button>
+      </div>
+    </section>
+
+    <section class="pipeline-section" aria-label="Pipeline">
+      <h2 class="section-title">Pipeline</h2>
+      <div id="pipeline" class="pipeline">
+        <div class="pipeline-step" data-step="fetch">
+          <div class="step-indicator"><span class="step-dot"></span></div>
+          <div class="step-body">
+            <div class="step-title">Загрузка HTML</div>
+            <div class="step-status">Ожидание</div>
+          </div>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step" data-step="extract">
+          <div class="step-indicator"><span class="step-dot"></span></div>
+          <div class="step-body">
+            <div class="step-title">Извлечение текста</div>
+            <div class="step-status">Ожидание</div>
+          </div>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step" data-step="llm">
+          <div class="step-indicator"><span class="step-dot"></span></div>
+          <div class="step-body">
+            <div class="step-title">Генерация вопросов</div>
+            <div class="step-status">Ожидание</div>
+          </div>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step" data-step="done">
+          <div class="step-indicator"><span class="step-dot"></span></div>
+          <div class="step-body">
+            <div class="step-title">Готово</div>
+            <div class="step-status">Ожидание</div>
+          </div>
+        </div>
+      </div>
+      <div id="metrics-bar" class="metrics-bar hidden"></div>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <h2>Контекст страницы</h2>
+        <div id="page-context" class="page-context">
+          <p class="placeholder">Превью страницы появится после загрузки</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Вопросы пользователя</h2>
+        <div id="questions-output" class="questions-output">
+          <p class="placeholder">5 вопросов появятся после генерации</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="log-details">
+      <summary>Лог выполнения</summary>
+      <div id="log-output" class="log-output" aria-live="polite"></div>
+    </details>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
